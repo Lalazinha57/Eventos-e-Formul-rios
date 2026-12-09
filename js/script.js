@@ -21,29 +21,29 @@
 
 // Escreva o código do Bloco 1 abaixo:
 
-        //atividade 1.1
-  const botao = document.querySelector('#btn-curtir');
+//atividade 1.1
+const botao = document.querySelector('#btn-curtir');
 
-  const contador = document.querySelector('#contador-curtidas');
+const contador = document.querySelector('#contador-curtidas');
 
-  let curtidas = 0;
+let curtidas = 0;
 
-  botao.addEventListener ('click', function () {
-    curtidas++;
-    contador.textContent = curtidas;
-  });
+botao.addEventListener('click', function () {
+  curtidas++;
+  contador.textContent = curtidas;
+});
 
-        //atividade 1.2
+//atividade 1.2
 
-  const botaoSaudacao = document.querySelector('#btn-saudacao');
+const botaoSaudacao = document.querySelector('#btn-saudacao');
 
-  const paragrafo = document.querySelector('#texto-aviso');
+const paragrafo = document.querySelector('#texto-aviso');
 
-  botaoSaudacao.addEventListener('click', function () {
+botaoSaudacao.addEventListener('click', function () {
 
-    paragrafo.textContent = ("Evento de clique capturado com sucesso!");
+  paragrafo.textContent = ("Evento de clique capturado com sucesso!");
 
-  });
+});
 
 
 
@@ -63,16 +63,23 @@
    ========================================================================== */
 
 // Escreva o código do Bloco 2 abaixo:
-        //atividade 2.1
+//atividade 2.1
 
-      const campo  = document.querySelector('#campo-bio');
+const campo = document.querySelector('#campo-bio');
+const preview = document.querySelector('#preview-bio');
+const caracteres = document.querySelector('#contador-caracteres')
 
-      const preview = document.querySelector('#preview-bio');
+campo.addEventListener('input', function (event) {
 
+  const texto = event.target.value
+  preview.textContent = campo.value || "Nada digitado ainda..."
 
-      //atividade 2.2
+  caracteres.textContent = texto.length
 
-    const caracteres = document.querySelector('#contador-caracteres')
+});
+
+//atividade 2.2
+
 
 /* ==========================================================================
    BLOCO 3: INTERCEPTANDO FORMULÁRIOS (submit & event.preventDefault)
