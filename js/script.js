@@ -102,12 +102,21 @@ campo.addEventListener('input', function (event) {
 //atividade 3.1
 
 const formulario = document.querySelector('#form-inscricao');
-
 const inputNome = document.querySelector('#input-nome');
-
 const inputEmail = document.querySelector('#input-email');
+const mensagem = document.querySelector('#mensagem-formulario')
 
+formulario.addEventListener('submit', function(event) {
 
+  event.preventDefault();
+
+      //atividade 3.2
+
+  const nomeDigitado = inputNome.value.trim()
+  const emailDigitado = inputEmail.value.trim()
+  
+  mensagem.textContent = `Inscrição confirmada para ${nomeDigitado} (${emailDigitado}) !`
+});
 
 /* ==========================================================================
    BLOCO 4: VALIDAÇÃO DE CAMPOS & LIMPEZA DO FORMULÁRIO
@@ -124,3 +133,27 @@ const inputEmail = document.querySelector('#input-email');
      • Aplique a classe "msg-sucesso" (removendo "msg-erro") em #mensagem-formulario.
      • Limpe os campos do formulário automaticamente usando form.reset().
    ========================================================================== */
+
+
+  formulario.addEventListener('submit', function(event) {
+
+  event.preventDefault();
+
+      //atividade 3.2
+
+  const nomeDigitado = inputNome.value.trim()
+  const emailDigitado = inputEmail.value.trim()
+
+  if (emailDigitado == '' || nomeDigitado == '' || !emailDigitado.includes('@')) {
+    mensagem.textContent = 'Preencha nome e um e-mail válido!';
+    mensagem.classList.add('msg-erro');
+    mensagem.classList.remove("msg-sucesso")
+    return;
+}
+mensagem.textContent = "inscrição confirmada com sucesso!"
+mensagem.classList.add('msg-sucesso');
+mensagem.classList.remove("msg-erro")
+
+formulario.reset()
+
+});
